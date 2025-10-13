@@ -33,9 +33,77 @@ public class AppAdminVoxi {
 		
 		System.out.println("Exercice 3 : \nCompter puis afficher le nombre d'utilisateurs connectés\n");
 		
+		int utilisateursConnecter = 0;
 		for(Utilisateur user : utilisateurs){
-			System.out.println("nombre d'utilisateur connectés : " + user.getConnecter());
+			utilisateursConnecter ++;
 		}
+		System.out.println("nombre d'utilisateur connectés : " + utilisateursConnecter + "\n");
+
+		System.out.println("Exercice 4 : \nEcrire le code qui a pour role de deconnecter tous les utilisateurs puis affiche le nom et l'état de chaque utilisateur\n");
+
+		for(Utilisateur user : utilisateurs){
+			user.seDeconnecter();
+			System.out.println("Nom : " + user.getNom() + " Etat : " + user.getEtat());
+		}
+		
+		System.out.println("Exercice 5 : \nAuthentifier le premier utilisateur qui a pour nom de connexion jberto et mdp azerty puis affiché\n");
+		
+		for(Utilisateur user : utilisateurs){
+			if(user instanceof Moderateur && ((Moderateur)user).getLogin() == "jbreton") {
+				user.seConnecter("jberto", "azerty");
+				System.out.println(user.etatToString());
+			}
+		}
+		
+		System.out.println("Exercice 6 : \nAuthentifier l'auditrice Selma ZAKI et affiché\n");
+
+		for(Utilisateur user : utilisateurs){
+			if(user instanceof Membre && ((Membre)user).getEmail() == "s.zaki@gns.fr") {
+				user.seConnecter("s.zaki@gns.fr", "azerty");
+				System.out.println(user.etatToString());
+			}
+		}
+		
+		System.out.println("Exercice 7 : \nAuthentifier tous les utilisateurs et affiché chaque utilisateurs\n");
+		
+		for(Utilisateur user : utilisateurs){
+			if(user instanceof Membre) {
+				user.seConnecter(user.getEmail(), user.getMdp());
+				System.out.println( "Nom : " + user.getNom() + ", Etat : " + user.etatToString());
+			}
+			else {
+				user.seConnecter(((Moderateur)user).getLogin(), user.getMdp());
+				System.out.println( "Nom : " + user.getNom() + ", Etat : " + user.etatToString() + "\n");
+			}
+
+		}
+		
+		System.out.println("Exercice 8 : \nEcrire les instructions au scénario suivant :\n"
+				+ "- Le moderateur Jules LEBRETON reactive le compte de l'auditeur Alexis CAMOIT \n"
+				+ "- L'auditeur Alexis CAMOIT tente de se connecter \n");
+		
+		((Moderateur)admin1).debloquer((Membre)user2);
+		System.out.println("Le modérateur Jules LEBRETON vient de débloquer le compte de l'auditeur Alexis CAMOIT");
+		System.out.println(user2.seConnecter("a.camoit@gns.fr", "azerty"));
+		System.out.println("L'auditeur Alexis CAMOIT a réussi a se connecter \n");
+
+		
+		System.out.println("Exercice 9 : \nEcrire les instructions au scénario suivant :\n"
+			+ "- Le moderateur Hamza ESSAMAMI bloque le compte de l'auditrice Selma ZAKI\n"
+			+ "- L'auditrice Selma ZAKI tente de se connecter \n");
+		
+		((Moderateur)admin3).bloquer((Membre)user1);
+		System.out.println("Le modérateur Hamza ESSAMAMI vient de bloquer le compte de l'auditrice Selma ZAKI");
+		System.out.println(user1.seConnecter("s.zaki@gns.fr", "azerty"));
+		System.out.println("L'auditrice Selma ZAKI n'as pas réussi a se connecter \n");
+
+		System.out.println("Exercice 9 : \nEcrire les instructions relatives au traitement suivant :\n");
+
+		
+		
+		
+		
+		
+		
 	}
-	
 }

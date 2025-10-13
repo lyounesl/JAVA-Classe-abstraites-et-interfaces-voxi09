@@ -36,6 +36,27 @@ public abstract class Utilisateur {
 	
 	
 	
+	public String etatToString(){
+			
+			String etatToString = "" ;
+			switch(etat){
+				
+			case 1:
+				etatToString = "CONNECTE" ;
+				break ;
+			
+			case 2:
+				etatToString = "DECONNECTE" ;
+				break ;
+			
+			default:
+				etatToString = "Erreur" ;
+			}
+			return etatToString ;
+		}
+
+
+	
 	
 	public String getNom() {
 		return nom;

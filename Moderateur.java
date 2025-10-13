@@ -23,8 +23,8 @@ public String alerter(Membre membre,String message) {
 
 	
 @Override
-public boolean seConnecter(String email, String mdp) {
-	if(email == this.getEmail() && mdp == this.getMdp()) {
+public boolean seConnecter(String login, String mdp) {
+	if(login == this.getLogin() && mdp == this.getMdp()) {
 		this.setEtat(CONNECTER);
 		return true;
 	}
