@@ -6,7 +6,7 @@ public class AppAdminVoxi {
 
 	public static void main(String[] args) {
 		
-		System.out.println("Exercice 1 : \nCreation des utilisateurs\n");
+		System.out.println(" Exercice 3, Question 1 : \nCreation des utilisateurs\n");
 		
 		ArrayList<Utilisateur> utilisateurs = new ArrayList<>();
 		
@@ -25,13 +25,13 @@ public class AppAdminVoxi {
 		utilisateurs.add(user3) ;
 		utilisateurs.add(admin3) ;
 		
-		System.out.println("Exercice 2 : \nAfficher le nom et le prenom de chaque utilisateur\n");
+		System.out.println("Question 2 : \nAfficher le nom et le prenom de chaque utilisateur\n");
 		
 		for(Utilisateur user : utilisateurs){
 			System.out.println("Nom : " + user.getNom() + " Prénom : " + user.getPrenom());
 		}
 		
-		System.out.println("Exercice 3 : \nCompter puis afficher le nombre d'utilisateurs connectés\n");
+		System.out.println("Question 3 : \nCompter puis afficher le nombre d'utilisateurs connectés\n");
 		
 		int utilisateursConnecter = 0;
 		for(Utilisateur user : utilisateurs){
@@ -39,14 +39,14 @@ public class AppAdminVoxi {
 		}
 		System.out.println("nombre d'utilisateur connectés : " + utilisateursConnecter + "\n");
 
-		System.out.println("Exercice 4 : \nEcrire le code qui a pour role de deconnecter tous les utilisateurs puis affiche le nom et l'état de chaque utilisateur\n");
+		System.out.println("Question 4 : \nEcrire le code qui a pour role de deconnecter tous les utilisateurs puis affiche le nom et l'état de chaque utilisateur\n");
 
 		for(Utilisateur user : utilisateurs){
 			user.seDeconnecter();
 			System.out.println("Nom : " + user.getNom() + " Etat : " + user.getEtat());
 		}
 		
-		System.out.println("Exercice 5 : \nAuthentifier le premier utilisateur qui a pour nom de connexion jberto et mdp azerty puis affiché\n");
+		System.out.println("Question 5 : \nAuthentifier le premier utilisateur qui a pour nom de connexion jberto et mdp azerty puis affiché\n");
 		
 		for(Utilisateur user : utilisateurs){
 			if(user instanceof Moderateur && ((Moderateur)user).getLogin() == "jbreton") {
@@ -55,7 +55,7 @@ public class AppAdminVoxi {
 			}
 		}
 		
-		System.out.println("Exercice 6 : \nAuthentifier l'auditrice Selma ZAKI et affiché\n");
+		System.out.println("Question 6 : \nAuthentifier l'auditrice Selma ZAKI et affiché\n");
 
 		for(Utilisateur user : utilisateurs){
 			if(user instanceof Membre && ((Membre)user).getEmail() == "s.zaki@gns.fr") {
@@ -64,7 +64,7 @@ public class AppAdminVoxi {
 			}
 		}
 		
-		System.out.println("Exercice 7 : \nAuthentifier tous les utilisateurs et affiché chaque utilisateurs\n");
+		System.out.println("Question 7 : \nAuthentifier tous les utilisateurs et affiché chaque utilisateurs\n");
 		
 		for(Utilisateur user : utilisateurs){
 			if(user instanceof Membre) {
@@ -78,7 +78,7 @@ public class AppAdminVoxi {
 
 		}
 		
-		System.out.println("Exercice 8 : \nEcrire les instructions au scénario suivant :\n"
+		System.out.println("Question 8 : \nEcrire les instructions au scénario suivant :\n"
 				+ "- Le moderateur Jules LEBRETON reactive le compte de l'auditeur Alexis CAMOIT \n"
 				+ "- L'auditeur Alexis CAMOIT tente de se connecter \n");
 		
@@ -88,7 +88,7 @@ public class AppAdminVoxi {
 		System.out.println("L'auditeur Alexis CAMOIT a réussi a se connecter \n");
 
 		
-		System.out.println("Exercice 9 : \nEcrire les instructions au scénario suivant :\n"
+		System.out.println("Question 9 : \nEcrire les instructions au scénario suivant :\n"
 			+ "- Le moderateur Hamza ESSAMAMI bloque le compte de l'auditrice Selma ZAKI\n"
 			+ "- L'auditrice Selma ZAKI tente de se connecter \n");
 		
@@ -97,8 +97,14 @@ public class AppAdminVoxi {
 		System.out.println(user1.seConnecter("s.zaki@gns.fr", "azerty"));
 		System.out.println("L'auditrice Selma ZAKI n'as pas réussi a se connecter \n");
 
-		System.out.println("Exercice 9 : \nEcrire les instructions relatives au traitement suivant :\n");
+		System.out.println("Question 10 : \nEcrire les instructions relatives au traitement suivant :\n");
+		
+		System.out.println("Nombre d'alerte envoyé par le Moderateur 2 : " + ((Moderateur)admin2).getNbAlertesEnvoyees());
+		System.out.println(((Moderateur)admin2).alerter((Membre)user3, "commentaire limite injurieux"));
+		System.out.println("Nombre d'alerte envoyé par le Moderateur 2 : " + ((Moderateur)admin2).getNbAlertesEnvoyees());
 
+		System.out.println("Exercice 4 : \nEcrire les instructions relatives au traitement suivant :\n");
+		
 		
 		
 		
